@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Healthcare API - Documentation</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/tailwindcss/2.2.19/tailwind.min.css" rel="stylesheet">
+</head>
+<body class="bg-gray-50">
+    <nav class="bg-white shadow-lg">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="flex justify-between h-16">
+                <div class="flex">
+                    <div class="flex-shrink-0 flex items-center">
+                        <h1 class="text-2xl font-bold text-indigo-600">Healthcare API</h1>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-7xl mx-auto py-6 sm:px-6 lg:px-8">
+        <!-- System Information -->
+        <div class="bg-white shadow rounded-lg mb-6">
+            <div class="px-4 py-5 sm:p-6">
+                <h2 class="text-lg font-semibold text-gray-900 mb-4">System Information</h2>
+                <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                    <div class="bg-gray-50 rounded-md p-4">
+                        <h3 class="text-sm font-medium text-gray-500">Python Version</h3>
+                        <p class="mt-1 text-md text-gray-900">3.12.0</p>
+                    </div>
+                    <div class="bg-gray-50 rounded-md p-4">
+                        <h3 class="text-sm font-medium text-gray-500">Django Version</h3>
+                        <p class="mt-1 text-md text-gray-900">5.1.4</p>
+                    </div>
+                    <div class="bg-gray-50 rounded-md p-4">
+                        <h3 class="text-sm font-medium text-gray-500">DRF Version</h3>
+                        <p class="mt-1 text-md text-gray-900">3.15.2</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Authentication -->
+        <div class="bg-white shadow rounded-lg mb-6">
+            <div class="px-4 py-5 sm:p-6">
+                <h2 class="text-lg font-semibold text-gray-900 mb-4">Authentication</h2>
+                <div class="bg-yellow-50 border-l-4 border-yellow-400 p-4">
+                    <div class="flex">
+                        <div class="ml-3">
+                            <p class="text-sm text-yellow-700">
+                                <strong>Authentication Required</strong><br>
+                                Create a local admin user with <code>python manage.py createsuperuser</code>, then sign in through the DRF browsable API or admin site.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- API Documentation -->
+        <div class="bg-white shadow rounded-lg mb-6">
+            <div class="px-4 py-5 sm:p-6">
+                <h2 class="text-lg font-semibold text-gray-900 mb-4">Documentation</h2>
+                <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
+                    <a href="/api/v1/" 
+                       class="inline-flex items-center justify-center px-4 py-2 border border-transparent text-sm font-medium rounded-md text-white bg-indigo-600 hover:bg-indigo-700">
+                        Browse API
+                    </a>
+                    <a href="/docs/" 
+                       class="inline-flex items-center justify-center px-4 py-2 border border-transparent text-sm font-medium rounded-md text-white bg-green-600 hover:bg-green-700">
+                        Swagger Docs
+                    </a>
+                    <a href="/redoc/" 
+                       class="inline-flex items-center justify-center px-4 py-2 border border-transparent text-sm font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700">
+                        ReDoc
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- API Endpoints -->
+        <div class="bg-white shadow rounded-lg mb-6">
+            <div class="px-4 py-5 sm:p-6">
+                <h2 class="text-lg font-semibold text-gray-900 mb-4">API Endpoints</h2>
+                <div class="space-y-6">
+                    <!-- Doctors -->
+                    <div class="border-b border-gray-200 pb-4">
+                        <h3 class="text-md font-medium text-gray-900">Doctors API</h3>
+                        <p class="mt-1 text-sm text-gray-500">Manage doctors and view their performance metrics</p>
+                        <div class="mt-2 space-y-1">
+                            <code class="block text-sm text-blue-700">GET /api/v1/doctors/</code>
+                            <code class="block text-sm text-blue-700">GET /api/v1/doctors/{id}/performance_metrics/</code>
+                            <code class="block text-sm text-blue-700">GET /api/v1/doctors/{id}/current_patients/</code>
+                        </div>
+                    </div>
+
+                    <!-- Hospitals -->
+                    <div class="border-b border-gray-200 pb-4">
+                        <h3 class="text-md font-medium text-gray-900">Hospitals API</h3>
+                        <p class="mt-1 text-sm text-gray-500">Hospital information and occupancy tracking</p>
+                        <div class="mt-2 space-y-1">
+                            <code class="block text-sm text-blue-700">GET /api/v1/hospitals/</code>
+                            <code class="block text-sm text-blue-700">GET /api/v1/hospitals/{id}/statistics/</code>
+                            <code class="block text-sm text-blue-700">GET /api/v1/hospitals/{id}/occupancy/</code>
+                        </div>
+                    </div>
+
+                    <!-- Patients -->
+                    <div class="border-b border-gray-200 pb-4">
+                        <h3 class="text-md font-medium text-gray-900">Patients API</h3>
+                        <p class="mt-1 text-sm text-gray-500">Patient records and medical history</p>
+                        <div class="mt-2 space-y-1">
+                            <code class="block text-sm text-blue-700">GET /api/v1/patients/</code>
+                            <code class="block text-sm text-blue-700">GET /api/v1/patients/{id}/medical_history/</code>
+                            <code class="block text-sm text-blue-700">GET /api/v1/patients/{id}/treatment_summary/</code>
+                        </div>
+                    </div>
+
+                    <!-- Admissions -->
+                    <div class="border-b border-gray-200 pb-4">
+                        <h3 class="text-md font-medium text-gray-900">Admissions API</h3>
+                        <p class="mt-1 text-sm text-gray-500">Manage patient admissions and track treatments</p>
+                        <div class="mt-2 space-y-1">
+                            <code class="block text-sm text-blue-700">GET /api/v1/admissions/</code>
+                            <code class="block text-sm text-blue-700">GET /api/v1/admissions/analytics/</code>
+                            <code class="block text-sm text-blue-700">POST /api/v1/admissions/bulk_discharge/</code>
+                        </div>
+                    </div>
+
+                    <!-- Insurance -->
+                    <div class="pb-4">
+                        <h3 class="text-md font-medium text-gray-900">Insurance API</h3>
+                        <p class="mt-1 text-sm text-gray-500">Insurance provider information and claims management</p>
+                        <div class="mt-2 space-y-1">
+                            <code class="block text-sm text-blue-700">GET /api/v1/insurance/</code>
+                            <code class="block text-sm text-blue-700">GET /api/v1/insurance/{id}/claims_analysis/</code>
+                            <code class="block text-sm text-blue-700">GET /api/v1/insurance/{id}/active_claims/</code>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Package Dependencies -->
+        <div class="bg-white shadow rounded-lg mb-6">
+            <div class="px-4 py-5 sm:p-6">
+                <h2 class="text-lg font-semibold text-gray-900 mb-4">Package Dependencies</h2>
+                <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                    <div class="bg-gray-50 rounded-md p-4">
+                        <code class="text-sm">django-cors-headers==4.6.0</code>
+                    </div>
+                    <div class="bg-gray-50 rounded-md p-4">
+                        <code class="text-sm">djangorestframework==3.15.2</code>
+                    </div>
+                    <div class="bg-gray-50 rounded-md p-4">
+                        <code class="text-sm">drf-yasg==1.21.8</code>
+                    </div>
+                    <div class="bg-gray-50 rounded-md p-4">
+                        <code class="text-sm">pandas==2.2.3</code>
+                    </div>
+                    <div class="bg-gray-50 rounded-md p-4">
+                        <code class="text-sm">PyYAML==6.0.2</code>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="mt-8 text-center text-sm text-gray-500">
+            <p>Healthcare API Documentation | v1.1.0</p>
+        </footer>
+    </main>
+</body>
+</html>

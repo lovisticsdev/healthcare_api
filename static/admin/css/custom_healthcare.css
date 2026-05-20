@@ -1,0 +1,18 @@
+.field-occupancy_rate span {
+    font-weight: bold;
+    padding: 2px 6px;
+    border-radius: 3px;
+}
+
+.field-current_occupancy a {
+    text-decoration: none;
+    color: #447e9b;
+}
+
+.field-current_occupancy a:hover {
+    color: #036;
+}
+
+.field-emergency_rate {
+    font-weight: bold;
+}
